@@ -9,7 +9,7 @@ $active = $active ?? '';
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?= h($pageTitle ?? APP_NAME) ?></title>
-<link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css?v=<?= @filemtime(__DIR__.'/../assets/css/style.css') ?: time() ?>">
 </head>
 <body>
 <header class="topbar no-print">

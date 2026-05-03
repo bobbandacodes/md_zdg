@@ -5,7 +5,7 @@ $companies = fetch_all_assoc(q('SELECT * FROM companies ORDER BY id'));
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?= APP_NAME ?></title>
-<link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css?v=<?= @filemtime(__DIR__.'/assets/css/style.css') ?: time() ?>">
 </head><body>
 <div class="landing">
   <div class="panel">
@@ -16,6 +16,7 @@ $companies = fetch_all_assoc(q('SELECT * FROM companies ORDER BY id'));
       <?php foreach ($companies as $c): ?>
         <a class="company-card" href="<?= BASE_URL ?>/login.php?company=<?= h($c['code']) ?>" title="<?= h($c['name']) ?>" aria-label="<?= h($c['name']) ?>">
           <img class="company-logo" src="<?= BASE_URL ?>/assets/images/<?= h(strtolower($c['code'])) ?>.png" alt="<?= h($c['name']) ?>">
+          <span class="company-name"><?= h($c['name']) ?></span>
         </a>
       <?php endforeach; ?>
     </div>

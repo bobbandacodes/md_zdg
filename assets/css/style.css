@@ -98,6 +98,7 @@ textarea{min-height:90px;resize:vertical}
 .company-card{padding:18px;border:2px solid var(--border);border-radius:14px;cursor:pointer;transition:all var(--t);background:#fff;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1}
 .company-card:hover{border-color:var(--red);transform:translateY(-3px);box-shadow:0 10px 22px rgba(200,16,46,.18)}
 .company-card .company-logo{display:block;width:100%;height:100%;max-width:140px;max-height:140px;object-fit:contain;margin:0;background:transparent;padding:0;border-radius:0}
+.company-card .company-name{display:none}
 
 /* Auth pages */
 .auth-wrap{min-height:90vh;display:flex;align-items:center;justify-content:center;padding:30px}
@@ -110,41 +111,106 @@ textarea{min-height:90px;resize:vertical}
 .stat .num{font-size:1.8rem;font-weight:800;color:var(--blue)}
 .stat .lbl{color:var(--muted);font-size:.85rem;margin-top:4px}
 
-/* Mobile responsive */
-@media (max-width: 820px){
-  .topbar{padding:10px 14px;flex-wrap:wrap;gap:8px}
-  .topbar .brand span:last-child{font-size:.95rem}
-  .topbar nav{flex-wrap:wrap;gap:6px;width:100%;justify-content:flex-start}
-  .topbar nav a{padding:6px 10px;font-size:.88rem}
-  .topbar .who{font-size:.78rem;width:100%;order:99}
-  .container{margin:18px auto;padding:0 14px}
-  .card{padding:18px}
-  h1{font-size:1.3rem}
-  h2{font-size:1.1rem}
+/* ---------- Mobile / tablet ---------- */
+@media (max-width: 900px){
+  .topbar{padding:8px 12px;flex-wrap:wrap;gap:6px;border-bottom-width:2px}
+  .topbar .brand{gap:8px;font-size:.92rem}
+  .topbar .brand .logo{width:32px;height:32px;border-radius:6px;padding:2px}
+  .topbar .brand span:last-child{font-size:.88rem;line-height:1.1}
+  .topbar nav{flex-wrap:wrap;gap:4px;width:100%;justify-content:flex-start;order:3}
+  .topbar nav a{padding:5px 8px;font-size:.8rem;border-radius:5px}
+  .topbar .who{font-size:.72rem;width:100%;order:2;border-top:1px dashed var(--border);padding-top:6px}
+
+  .container{margin:14px auto;padding:0 12px}
+  .card{padding:14px;border-radius:8px;box-shadow:0 2px 8px rgba(0,40,120,.06)}
+  .card+.card{margin-top:14px}
+
+  h1{font-size:1.15rem;margin-bottom:10px}
+  h2{font-size:1rem}
+  h3{font-size:.95rem}
+
+  .grid{gap:10px}
   .grid-2,.grid-3{grid-template-columns:1fr}
-  .table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .table th,.table td{white-space:nowrap;font-size:.85rem;padding:9px 10px}
-  .btn{width:auto}
-  .btn-sm{padding:8px 10px}
-  .auth-card{padding:24px;margin:0 8px}
-  .landing{padding:18px 12px}
-  .landing .panel{padding:24px 18px;border-radius:14px}
-  .landing h1{font-size:1.4rem}
-  .landing .sub{font-size:.9rem}
-  .landing .big-logo-img{width:100px;height:100px}
-  .company-grid{grid-template-columns:repeat(2,1fr);gap:12px}
-  .company-card{padding:12px}
-  .company-card .company-logo{max-width:100%;max-height:100%}
-  .dash-logo{flex-wrap:wrap;padding:12px;gap:10px}
-  .dash-logo img{width:48px;height:48px}
-  .dash-logo .meta .t{font-size:.95rem}
-  .dash-logo .meta .s{font-size:.8rem}
-  .stat .num{font-size:1.4rem}
-  input,select,textarea{font-size:16px} /* prevents iOS zoom */
+
+  /* Tables: horizontal scroll, denser rows */
+  .table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:.82rem}
+  .table th,.table td{white-space:nowrap;padding:7px 9px;font-size:.82rem}
+  .table th{letter-spacing:.2px}
+
+  /* Buttons */
+  .btn{padding:9px 14px;font-size:.88rem;border-radius:6px}
+  .btn-sm{padding:6px 10px;font-size:.78rem}
+
+  /* Forms */
+  label{margin:10px 0 4px;font-size:.88rem}
+  input,select,textarea{padding:9px 10px;font-size:16px;border-radius:6px} /* 16px prevents iOS zoom */
+  textarea{min-height:70px}
+
+  /* Auth */
+  .auth-wrap{min-height:auto;padding:18px 8px}
+  .auth-card{padding:18px;border-radius:10px;margin:0}
+  .auth-card h2{font-size:1.1rem;margin-bottom:8px}
+
+  /* Landing - compact, professional */
+  .landing{padding:14px 10px;align-items:flex-start}
+  .landing .panel{padding:18px 14px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .landing h1{font-size:1.15rem;margin-bottom:4px}
+  .landing .sub{font-size:.78rem;margin-bottom:14px}
+  .landing .big-logo-img{width:48px;height:48px;padding:4px;border-radius:8px;margin-bottom:8px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+
+  .company-grid{grid-template-columns:1fr;gap:8px;margin-top:10px}
+  .company-card{padding:12px 14px;border-width:1px;border-radius:8px;aspect-ratio:auto;min-height:0;justify-content:flex-start;align-items:center;flex-direction:row;gap:10px}
+  .company-card:hover{transform:none;box-shadow:0 3px 8px rgba(200,16,46,.15)}
+  .company-card .company-logo{display:none}
+  .company-card .company-name{display:block;font-weight:600;color:var(--blue-dark);font-size:.95rem;text-align:left;width:100%}
+  .company-card::after{content:"›";margin-left:auto;color:var(--blue);font-size:1.4rem;font-weight:700;line-height:1}
+
+  /* Dashboard logo strip */
+  .dash-logo{flex-wrap:nowrap;padding:8px 10px;gap:8px;border-radius:8px;margin-bottom:12px}
+  .dash-logo img{width:36px;height:36px;border-radius:6px;padding:2px;flex-shrink:0}
+  .dash-logo .meta .t{font-size:.85rem;line-height:1.2}
+  .dash-logo .meta .s{font-size:.72rem}
+
+  /* Stat tiles - tighter */
+  .stat{padding:10px;border-radius:8px}
+  .stat .num{font-size:1.1rem;font-weight:700;word-break:break-word}
+  .stat .lbl{font-size:.72rem;margin-top:2px}
+
+  /* Badges */
+  .badge{padding:2px 7px;font-size:.68rem}
+
+  /* Alerts */
+  .alert{padding:9px 12px;font-size:.85rem;margin-bottom:12px;border-left-width:3px}
+
+  .divider{margin:12px 0}
 }
+
+/* ---------- Small phones ---------- */
 @media (max-width: 460px){
-  .company-grid{grid-template-columns:repeat(2,1fr)}
-  .topbar nav a{font-size:.82rem;padding:5px 8px}
+  .topbar{padding:7px 10px}
+  .topbar .brand span:last-child{display:none}
+  .topbar nav a{font-size:.76rem;padding:4px 7px}
+
+  .container{padding:0 10px;margin:10px auto}
+  .card{padding:12px}
+
+  .landing .panel{padding:16px 12px}
+  .landing .big-logo-img{width:42px;height:42px;padding:3px}
+  .landing h1{font-size:1.05rem}
+  .landing .sub{font-size:.74rem;margin-bottom:10px}
+  .company-grid{grid-template-columns:1fr;gap:6px}
+  .company-card{padding:11px 12px;border-radius:6px}
+  .company-card .company-name{font-size:.9rem}
+
+  /* Dashboard sections that often have a button next to a heading */
+  .card > div[style*="justify-content:space-between"]{flex-direction:column;align-items:stretch !important;gap:8px}
+  .card > div[style*="justify-content:space-between"] .btn{width:100%}
+
+  .stat .num{font-size:1rem}
+  .stat .lbl{font-size:.68rem}
+
+  .btn{padding:8px 12px;font-size:.85rem}
+  .btn-sm{padding:5px 9px;font-size:.74rem}
 }
 
 /* Print */
