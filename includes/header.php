@@ -21,6 +21,7 @@ $active = $active ?? '';
     <?php if ($emp): ?>
       <a href="<?= BASE_URL ?>/employee/dashboard.php" class="<?= $active==='emp_home'?'active':'' ?>">Dashboard</a>
       <a href="<?= BASE_URL ?>/employee/apply.php" class="<?= $active==='emp_apply'?'active':'' ?>">Apply</a>
+      <a href="<?= BASE_URL ?>/employee/contacts.php" class="<?= $active==='emp_contacts'?'active':'' ?>">Contacts</a>
       <span class="who"><?= h($emp['full_name']) ?> &middot; <?= h($emp['employee_no']) ?></span>
       <a href="<?= BASE_URL ?>/logout.php">Logout</a>
     <?php elseif ($adm): ?>
@@ -28,6 +29,7 @@ $active = $active ?? '';
       <a href="<?= BASE_URL ?>/hr/applications.php" class="<?= $active==='hr_apps'?'active':'' ?>">Applications</a>
       <a href="<?= BASE_URL ?>/hr/companies.php" class="<?= $active==='hr_co'?'active':'' ?>">Companies</a>
       <a href="<?= BASE_URL ?>/hr/employees.php" class="<?= $active==='hr_emp'?'active':'' ?>">Employees</a>
+      <a href="<?= BASE_URL ?>/hr/contacts.php" class="<?= $active==='hr_contacts'?'active':'' ?>">Contacts</a>
       <?php if ($adm['role']==='HR'): ?>
         <a href="<?= BASE_URL ?>/hr/admins.php" class="<?= $active==='hr_admins'?'active':'' ?>">Admins</a>
       <?php endif; ?>

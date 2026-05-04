@@ -58,3 +58,14 @@ function flash(string $key, ?string $msg = null): ?string {
 }
 
 function h($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
+
+// Normalize a Zambian phone number to international digits-only (e.g. 260977123456)
+function normalize_phone(string $raw): string {
+    $d = preg_replace('/\D+/', '', $raw);
+    if ($d === '') return '';
+    if (str_starts_with($d, '00')) $d = substr($d, 2);   // 0026... -> 26...
+    if (str_starts_with($d, '0'))  $d = '260' . substr($d, 1); // 0977... -> 260977...
+    return $d;
+}
+function wa_link(string $raw): string { return 'https://wa.me/' . normalize_phone($raw); }
+function tel_link(string $raw): string { return 'tel:+' . normalize_phone($raw); }
