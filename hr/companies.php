@@ -31,7 +31,6 @@ include __DIR__.'/../includes/header.php';
     <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
       <a class="btn btn-primary btn-sm" href="<?= BASE_URL ?>/hr/employees.php?company=<?= h($c['code']) ?>">View Employees</a>
       <a class="btn btn-ghost btn-sm" href="<?= BASE_URL ?>/hr/applications.php?company=<?= h($c['code']) ?>">View Records</a>
-      <a class="btn btn-ghost btn-sm" href="<?= BASE_URL ?>/hr/contacts.php?company=<?= h($c['code']) ?>">Contacts</a>
       <a class="btn btn-ghost btn-sm" target="_blank" href="<?= BASE_URL ?>/hr/print.php?company=<?= h($c['code']) ?>">Print / PDF</a>
     </div>
   </div>
